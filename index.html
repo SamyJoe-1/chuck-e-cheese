@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuck E. Cheese | Whitehall, PA - Pizza, Games & Fun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #EE2D24; /* CEC Red */
+            --secondary: #FFD200; /* CEC Yellow */
+            --accent: #6D2D91; /* CEC Purple */
+            --dark: #231F20;
+            --light: #F8F9FA;
+            --white: #FFFFFF;
+            --success: #28a745;
+            --font-display: 'Bungee', cursive;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* --- Hero --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(238, 45, 36, 0.9) 0%, rgba(109, 45, 145, 0.9) 100%),
+                        radial-gradient(circle, var(--secondary) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 10%;
+        }
+
+        #hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            text-shadow: 4px 4px 0px var(--dark);
+            line-height: 1.1;
+        }
+
+        #hero p {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            padding: 1.2rem 2.5rem;
+            background: var(--secondary);
+            color: var(--dark);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 6px 0px #c4a200;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0px #c4a200;
+        }
+
+        /* --- Section Defaults --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+
+        /* --- About --- */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        /* --- Services --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* --- Hours --- */
+        .hours-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .open { background: #d4edda; color: #155724; }
+        .closed { background: #f8d7da; color: #721c24; }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .hours-table td {
+            padding: 1rem;
+        }
+
+        .hours-table .day { font-weight: 700; }
+        .hours-table .time { text-align: right; }
+
+        .today-row {
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+
+        /* --- Reviews --- */
+        .reviews-summary {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .big-stars {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .review-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            font-style: italic;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- Contact --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-display);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .map-wrapper {
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input, textarea {
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            font-family: var(--font-display);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--accent);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 5rem 10% 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 992px) {
+            .about-container, .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            #hero h1 { font-size: 3rem; }
+        }
+
+        /* Success Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--success);
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-weight: 600;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">CHUCK E. <span>CHEESE</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Fun & Food</a></li>
+            <li><a href="#hours">Hours</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <h1>Where Every Kid Can Be A Kid!</h1>
+        <p>The ultimate kid-friendly fun center in Whitehall, PA, delivering affordable family fun through games, food, and unforgettable memories.</p>
+        <a href="#contact" class="cta-btn">Book Your Party</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Chuck E. Cheese is the ultimate kid-friendly fun center, delivering affordable family fun through games, food, and unforgettable memories. Our locations feature a vibrant kids arcade packed with games for all ages, from toddlers to tweens. Enjoy delicious pizza, crispy wings, plus sweet treats like Dippin' Dots, giant cookies, and cupcakes.</p>
+                <br>
+                <p>We're the go-to destination for kid's birthday parties, offering customizable, all-inclusive packages that make celebrating easy and exciting. Join us any day of the week for spontaneous play or book your party online and let us handle the fun. At Chuck E. Cheese, every visit brings smiles, music, games, and quality time for the whole family.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i>📅</i>
+                    <div class="stat-value">Classic Fun</div>
+                    <div class="stat-label">Founded Legacy</div>
+                </div>
+                <div class="stat-card">
+                    <i>⭐</i>
+                    <div class="stat-value">Top Rated</div>
+                    <div class="stat-label">Family Choice</div>
+                </div>
+                <div class="stat-card">
+                    <i>👥</i>
+                    <div class="stat-value">Expert Staff</div>
+                    <div class="stat-label">Party Pros</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background-color: var(--light);">
+        <h2 class="section-title">Endless Entertainment</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🕹️</span>
+                <h3>Vibrant Arcade</h3>
+                <p>A massive selection of games for all ages, from toddlers to tweens, with tickets and prizes!</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🍕</span>
+                <h3>Fresh Pizza</h3>
+                <p>Our famous delicious pizza, crispy wings, and a variety of family favorites made fresh.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🎈</span>
+                <h3>Birthday Parties</h3>
+                <p>All-inclusive packages with pizza, drinks, games, and a dedicated host to handle the fun.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🍦</span>
+                <h3>Sweet Treats</h3>
+                <p>Indulge in Dippin' Dots, giant warm cookies, cupcakes, and more delicious desserts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hours">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="hours-container">
+            <div id="statusBadge" class="status-badge">Checking Status...</div>
+            <table class="hours-table" id="hoursTable">
+                <tr data-day="MONDAY"><td class="day">Monday</td><td class="time">11:00 – 21:00</td></tr>
+                <tr data-day="TUESDAY"><td class="day">Tuesday</td><td class="time">11:00 – 21:00</td></tr>
+                <tr data-day="WEDNESDAY"><td class="day">Wednesday</td><td class="time">11:00 – 21:00</td></tr>
+                <tr data-day="THURSDAY"><td class="day">Thursday</td><td class="time">11:00 – 21:00</td></tr>
+                <tr data-day="FRIDAY"><td class="day">Friday</td><td class="time">11:00 – 22:00</td></tr>
+                <tr data-day="SATURDAY"><td class="day">Saturday</td><td class="time">10:00 – 22:00</td></tr>
+                <tr data-day="SUNDAY"><td class="day">Sunday</td><td class="time">11:00 – 21:00</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="reviews" style="background-color: var(--light);">
+        <h2 class="section-title">Family Reviews</h2>
+        <div class="reviews-summary">
+            <div class="big-stars">★★★★★</div>
+            <p>Loved by thousands of families in Whitehall!</p>
+        </div>
+        <div class="review-cards">
+            <div class="review-card">
+                "The best place for a stress-free birthday party. The kids had a blast and the pizza was actually really good!"
+                <br><br><strong>— Sarah M.</strong>
+            </div>
+            <div class="review-card">
+                "Clean environment, friendly staff, and the new games are awesome. My son didn't want to leave!"
+                <br><br><strong>— David R.</strong>
+            </div>
+            <div class="review-card">
+                "Affordable fun for the whole afternoon. The Dippin' Dots are always a hit with my daughters."
+                <br><br><strong>— Jessica T.</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Details</h3>
+                <div class="info-item">
+                    <span>📍</span>
+                    <div>
+                        <strong>Address</strong><br>
+                        1000 Lehigh Valley Mall<br>
+                        Whitehall, PA 18052
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span>📞</span>
+                    <div>
+                        <strong>Phone</strong><br>
+                        <a href="tel:6102669473">(610) 266-9473</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span>✉️</span>
+                    <div>
+                        <strong>Email</strong><br>
+                        <a href="mailto:guestrelations@cecentertainment.com">guestrelations@cecentertainment.com</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span>🌐</span>
+                    <div>
+                        <strong>Social</strong><br>
+                        <a href="https://www.facebook.com/162697097117030" target="_blank">Visit our Facebook</a>
+                    </div>
+                </div>
+                <div class="map-wrapper">
+                    <iframe 
+                        width="100%" 
+                        height="100%" 
+                        frameborder="0" 
+                        scrolling="no" 
+                        marginheight="0" 
+                        marginwidth="0" 
+                        src="https://maps.google.com/maps?q=40.6321365,-75.4758574&z=15&output=embed">
+                    </iframe>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send a Message</h3>
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <textarea id="message" rows="5" placeholder="How can we help you?" required></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">CHUCK E. CHEESE</div>
+        <p>Every visit brings smiles, music, games, and quality time.</p>
+        <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#hours">Hours</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="copyright">
+            &copy; <span id="year"></span> Chuck E. Cheese Whitehall. All rights reserved.
+        </div>
+    </footer>
+
+    <div id="toast">Message sent successfully! 🍕</div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Hours Logic
+        const hoursData = {
+            0: { name: "SUNDAY", open: 11, close: 21 },
+            1: { name: "MONDAY", open: 11, close: 21 },
+            2: { name: "TUESDAY", open: 11, close: 21 },
+            3: { name: "WEDNESDAY", open: 11, close: 21 },
+            4: { name: "THURSDAY", open: 11, close: 21 },
+            5: { name: "FRIDAY", open: 11, close: 22 },
+            6: { name: "SATURDAY", open: 10, close: 22 }
+        };
+
+        function updateHours() {
+            const now = new Date();
+            const dayNum = now.getDay();
+            const hour = now.getHours();
+            const dayData = hoursData[dayNum];
+            
+            // Highlight today
+            const rows = document.querySelectorAll('#hoursTable tr');
+            rows.forEach(row => {
+                if (row.getAttribute('data-day') === dayData.name) {
+                    row.classList.add('today-row');
+                }
+            });
+
+            // Open/Closed Badge
+            const badge = document.getElementById('statusBadge');
+            if (hour >= dayData.open && hour < dayData.close) {
+                badge.textContent = "● Open Now";
+                badge.className = "status-badge open";
+            } else {
+                badge.textContent = "○ Closed Now";
+                badge.className = "status-badge closed";
+            }
+        }
+
+        // Form Handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic Validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                const toast = document.getElementById('toast');
+                toast.className = "show";
+                setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+                this.reset();
+            }
+        });
+
+        // Initialize
+        window.onload = updateHours;
+
+        // Sticky Nav Shadow on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = "0 5px 20px rgba(0,0,0,0.15)";
+            } else {
+                nav.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+            }
+        });
+    </script>
+</body>
+</html>
